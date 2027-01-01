@@ -1,73 +1,8 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>倒角工具 v12 · 双内核对比实验室</title>
-  <link rel="stylesheet" href="./src/style.css">
-  <!-- 无需 npm：浏览器从 CDN 加载模块；首次启动需要联网。 -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/",
-      "brepjs/quick": "https://esm.sh/brepjs@20.34.12/quick?bundle",
-      "occt-wasm": "https://esm.sh/occt-wasm@5.32.0?bundle"
-    }
-  }
-  </script>
-</head>
-<body>
-  <div id="app">
-    <header>
-      <div>
-        <h1>倒角工具 v12 · 双内核对比实验室</h1>
-        <p>自研网格内核（v11） vs OpenCASCADE B-Rep（WebAssembly）</p>
-      </div>
-      <span class="tag">ALPHA 1 · 测试夹具阶段</span>
-    </header>
-    <section class="controls">
-      <label>测试模型
-        <select id="fixture">
-          <option value="box">立方体 2×2×2</option>
-        </select>
-      </label>
-      <label>选边方式
-        <select id="selection">
-          <option value="all">全部硬边（12 条）</option>
-          <option value="vertical">仅竖直边（4 条）</option>
-        </select>
-      </label>
-      <label>倒角宽度 <strong id="radiusLabel">30%</strong>
-        <input id="radius" type="range" min="1" max="80" value="30">
-      </label>
-      <label>自研内核段数 <strong id="segmentsLabel">4</strong>
-        <input id="segments" type="range" min="1" max="12" value="4">
-      </label>
-      <button id="run" class="primary">运行双内核对比</button>
-      <button id="step">导出 OCCT STEP</button>
-      <button id="reset">恢复默认</button>
-    </section>
-    <div id="status" class="status">正在初始化 OpenCASCADE WebAssembly…</div>
-    <main class="view-grid">
-      <section class="view-card">
-        <div class="view-title"><h2>内核 A · v11 自研网格算法</h2><span>三角网格 / 分段圆弧</span></div>
-        <div id="customView" class="viewport"></div>
-        <div id="customMetrics" class="metrics">等待计算</div>
-      </section>
-      <section class="view-card">
-        <div class="view-title"><h2>内核 B · OpenCASCADE</h2><span>精确 B-Rep / WASM</span></div>
-        <div id="occtView" class="viewport"></div>
-        <div id="occtMetrics" class="metrics">等待计算</div>
-      </section>
-    </main>
-    <section class="report-card">
-      <h2>几何对比报告</h2>
-      <div id="report">运行测试后显示体积、表面积和差异。</div>
-      <p class="note">注意：当前 Alpha 仅比较参数化测试夹具。尚未把任意 OBJ/FBX 的网格拓扑稳定映射到 OCCT B-Rep 边；不能据此宣称支持任意模型的双内核倒角。</p>
-    </section>
-    <footer>v11 基准版本独立保留；本实验室不会覆盖或修改 v11。</footer>
-  </div>
-  <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>倒角工具 v12 · 双内核对比实验室</title><link rel="stylesheet" href="./src/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.183.2/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.183.2/examples/jsm/","brepjs/quick":"https://esm.sh/brepjs@20.34.12/quick?bundle","occt-wasm":"https://esm.sh/occt-wasm@5.32.0?bundle"}}</script></head>
+<body><div id="app"><header><div><h1>倒角工具 v12 · 双内核对比实验室</h1><p>自研网格内核（v11） vs OpenCASCADE B-Rep（WebAssembly）</p></div><span class="tag">ALPHA 1 · 测试夹具阶段</span></header>
+<section class="controls"><label>测试模型<select id="fixture"><option value="box">立方体 2×2×2</option></select></label><label>选边方式<select id="selection"><option value="all">全部硬边（12 条）</option><option value="vertical">仅竖直边（4 条）</option></select></label><label>倒角宽度 <strong id="radiusLabel">30%</strong><input id="radius" type="range" min="1" max="80" value="30"></label><label>自研内核段数 <strong id="segmentsLabel">4</strong><input id="segments" type="range" min="1" max="12" value="4"></label><button id="run" class="primary">运行双内核对比</button><button id="step">导出 OCCT STEP</button><button id="reset">恢复默认</button></section>
+<div id="status" class="status">正在初始化 OpenCASCADE WebAssembly…</div><main class="view-grid"><section class="view-card"><div class="view-title"><h2>内核 A · v11 自研网格算法</h2><span>三角网格 / 分段圆弧</span></div><div id="customView" class="viewport"></div><div id="customMetrics" class="metrics">等待计算</div></section><section class="view-card"><div class="view-title"><h2>内核 B · OpenCASCADE</h2><span>精确 B-Rep / WASM</span></div><div id="occtView" class="viewport"></div><div id="occtMetrics" class="metrics">等待计算</div></section></main>
+<section class="report-card"><h2>几何对比报告</h2><div id="report">运行测试后显示体积、表面积和差异。</div><p class="note">当前 Alpha 仅比较参数化测试夹具。尚未把任意 OBJ/FBX 网格拓扑稳定映射到 OCCT B-Rep 边；不能据此宣称支持任意模型的双内核倒角。</p></section><footer>v11 基准版本独立保留在原始项目归档中；本实验室不覆盖或修改基准版本。</footer></div><script type="module" src="./src/main.js"></script></body></html>
